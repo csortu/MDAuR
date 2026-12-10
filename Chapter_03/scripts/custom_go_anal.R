@@ -4,11 +4,11 @@ mart <- useMart("ensembl", dataset = "hsapiens_gene_ensembl")
 
 immunome<-read.csv("human_gene_set.txt")
 
-#goannot<-getBM(c("entrezgene","go_id"),filters="entrezgene",values=c(963,965),mart=mart)
+#goannot<-getBM(c("entrezgene_id","go_id"),filters="entrezgene_id",values=c(963,965),mart=mart)
 
-goannot<-getBM(c("entrezgene","go_id","name_1006"),filters="entrezgene",values=immunome,mart=mart)
+goannot<-getBM(c("entrezgene_id","go_id","name_1006"),filters="entrezgene_id",values=immunome,mart=mart)
 
-goannot[goannot$entrezgene==965,]
+goannot[goannot$entrezgene_id==965,]
 
 # Do the same with org.Hs.eg.db
 
