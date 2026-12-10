@@ -77,7 +77,9 @@ gene.expr
 
 ggplot(data=gene.expr,aes(x=Chip,y=MeanExpr,color=Symbol,group=GeneID)) + 
   geom_point() + 
-  geom_line()
+  geom_line() +
+  ggtitle("Comparing expression levels of selected genes",
+          subtitle = "Expression set: GSE43805")
 
 # Now the same for real data
 
@@ -95,4 +97,3 @@ ggplot(data=selected.genes,
            label=c("Control\nsamples","TMEM88 KO")) + 
   annotate("segment",x=2.5,xend = 2.5,
            y=6.9,yend=11.3,color="gray")
-
